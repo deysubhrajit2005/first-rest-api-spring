@@ -2,6 +2,7 @@ package pl.edu.vistula.firstrestapispring.product.support;
 
 import org.springframework.stereotype.Component;
 import pl.edu.vistula.firstrestapispring.product.api.request.ProductRequest;
+import pl.edu.vistula.firstrestapispring.product.api.request.UpdateProductRequest;
 import pl.edu.vistula.firstrestapispring.product.api.response.ProductResponse;
 import pl.edu.vistula.firstrestapispring.product.domain.Product;
 
@@ -10,6 +11,11 @@ public class ProductMapper {
 
     public Product toProduct(ProductRequest productRequest) {
         return new Product(productRequest.getName());
+    }
+
+    public Product toProduct(Product product, UpdateProductRequest updateProductRequest) {
+        product.setName(updateProductRequest.getName());
+        return product;
     }
 
     public ProductResponse toProductResponse(Product product) {
